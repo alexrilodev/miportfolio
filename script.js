@@ -123,12 +123,24 @@ document.querySelectorAll('.carousel-container').forEach(container => {
     let isDown = false;
     let startX;
     let scrollLeft;
+    let hasDragged = false;
+    const DRAG_THRESHOLD = 5; // px: por debajo se considera un clic
 
     carousel.addEventListener('mousedown', (e) => {
       isDown = true;
+      hasDragged = false;
       startX = e.pageX - carousel.offsetLeft;
       scrollLeft = carousel.scrollLeft;
     });
+
+    // Si el usuario ha arrastrado, cancelar el clic para no abrir el modal
+    carousel.addEventListener('click', (e) => {
+      if (hasDragged) {
+        e.stopPropagation();
+        e.preventDefault();
+        hasDragged = false;
+      }
+    }, true);
 
     carousel.addEventListener('mouseleave', () => isDown = false);
     carousel.addEventListener('mouseup', () => isDown = false);
@@ -137,6 +149,7 @@ document.querySelectorAll('.carousel-container').forEach(container => {
       if(!isDown) return;
       e.preventDefault();
       const x = e.pageX - carousel.offsetLeft;
+      if (Math.abs(x - startX) > DRAG_THRESHOLD) hasDragged = true;
       const walk = (x - startX) * 2;
       carousel.scrollLeft = scrollLeft - walk;
     });

@@ -785,6 +785,20 @@ section > h2 {
   resize: vertical;
 }
 
+#formContacto [aria-invalid="true"] {
+  border-color: #D32F2F;
+  box-shadow: 0 0 5px rgba(211, 47, 47, 0.4);
+}
+
+/* Campo trampa anti-spam: fuera de la vista y del lector de pantalla */
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 #formContacto input[type="submit"] {
   max-width: fit-content;
   margin-left: auto;

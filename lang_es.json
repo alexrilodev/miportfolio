@@ -89,6 +89,8 @@
   "form_sending": "Enviando...",
   "form_success": "✅ ¡Mensaje enviado! Responderé tu consulta lo antes posible.",
   "form_error": "❌ Lo siento, ocurrió un error. Por favor, inténtalo de nuevo más tarde.",
+  "form_error_required": "⚠️ Por favor, rellena todos los campos.",
+  "form_error_email": "⚠️ Por favor, introduce un correo electrónico válido.",
   "form_submit_js": "Enviar"
 
 }

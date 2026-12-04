@@ -89,6 +89,8 @@
   "form_sending": "Sending...",
   "form_success": "✅ Message sent! I'll respond to your inquiry as soon as possible.",
   "form_error": "❌ I'm sorry, something went wrong. Please try again later.",
+  "form_error_required": "⚠️ Please fill in all the fields.",
+  "form_error_email": "⚠️ Please enter a valid email address.",
   "form_submit_js": "Send"
 
 }

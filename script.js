@@ -289,10 +289,56 @@ const form = document.getElementById('formContacto');
 const statusMessage = document.getElementById('statusMessage');
 
 if (form) {
+    const fields = ['nombre', 'email', 'mensaje']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+    // Quitar la marca de error en cuanto el usuario corrige el campo
+    fields.forEach(field => {
+        field.addEventListener('input', () => field.removeAttribute('aria-invalid'));
+    });
+
+    // Devuelve la clave de traducción del primer error, o null si todo es válido
+    const validateForm = () => {
+        let errorKey = null;
+        let firstInvalid = null;
+        fields.forEach(field => {
+            const value = field.value.trim();
+            let invalid = false;
+            if (!value) {
+                invalid = true;
+                errorKey = errorKey || 'form_error_required';
+            } else if (field.type === 'email' && field.validity.typeMismatch) {
+                invalid = true;
+                errorKey = errorKey || 'form_error_email';
+            }
+            if (invalid) {
+                field.setAttribute('aria-invalid', 'true');
+                firstInvalid = firstInvalid || field;
+            } else {
+                field.removeAttribute('aria-invalid');
+            }
+        });
+        if (firstInvalid) firstInvalid.focus();
+        return errorKey;
+    };
+
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         const translations = await getTranslations();
+
+        const validationError = validateForm();
+        if (validationError) {
+            if (statusMessage) {
+                statusMessage.innerHTML = `
+                    <p style="color: #D32F2F; font-weight: bold; background-color: #ffcdd2; padding: 10px; border-radius: 8px;">
+                        ${translations[validationError] || ''}
+                    </p>
+                `;
+            }
+            return;
+        }
 
         const submitButton = form.querySelector('input[type="submit"]');
         if (submitButton) {

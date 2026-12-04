@@ -1,11 +1,12 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio de Álex Ricart López - RRHH, Consultoría Técnica y Transformación Digital">
     <meta name="keywords" content="rrhh, recursos humanos, talent acquisition, selección, consultoría técnica, transformación digital, digitalización, microsoft 365, power platform, e-learning, desarrollo web, portfolio">
     <meta name="author" content="Álex Ricart López">
+    <meta name="theme-color" content="#0A0E13">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Portfolio - Álex Ricart López | RRHH, Consultoría Técnica y Transformación Digital">
@@ -24,450 +25,413 @@
 
     <title data-translate="page_title">Portfolio - Álex Ricart López</title>
     <link rel="canonical" href="https://alexrilodev.github.io/miportfolio/">
+    <link rel="icon" href="img/portfolio.png" type="image/png">
+
+    <!-- Tema guardado antes de pintar, para evitar un parpadeo de colores -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) {}
+            document.documentElement.classList.add('js');
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="img/portfolio.png" type="image/x-icon">
 </head>
 <body>
 
-    <!--NAVEGACIÓN-->
+    <a class="skip-link" href="#contenido" data-translate="skip_link">Saltar al contenido</a>
 
-    <nav aria-label="Navegación principal" data-translate-aria="aria_nav_main">
-    <button id="toggle-nav" aria-label="Mostrar u ocultar menú" data-translate-aria="aria_nav_toggle" aria-expanded="false">☰</button>
-    <ul>
-        <li><a href="#sobre-mi" data-translate="nav_about">Sobre mi</a></li>
-        <li><a href="#experiencia" data-translate="nav_experience">Experiencia</a></li>
-        <li><a href="#formacion" data-translate="nav_education">Formación</a></li>
-        <li><a href="#habilidades" data-translate="nav_soft_skills">Competencias</a></li>
-        <li><a href="#stack-tecnologico" data-translate="nav_tech_stack">Conocimientos técnicos</a></li>
-        <li><a href="#proyectos" data-translate="nav_projects">Proyectos</a></li>
-        <li><a href="#certificaciones" data-translate="nav_certifications">Certificaciones</a></li>
-        <li><a href="#contacto" data-translate="nav_contact">Contacto</a></li>
-    </ul>
-    </nav>
+    <!--CABECERA Y NAVEGACIÓN-->
 
-    <main>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Navegación principal" data-translate-aria="aria_nav_main">
+            <a href="#sobre-mi" class="nav-brand">Álex Ricart López</a>
 
-    <!--HEADER-->
+            <button id="toggle-nav" class="icon-btn nav-toggle" aria-label="Mostrar u ocultar menú" data-translate-aria="aria_nav_toggle" aria-expanded="false" aria-controls="nav-menu">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
 
-    <header id="sobre-mi">
-        <div class="header-container">
-            <div class="foto-container">
-                <img src="img/fotoperfil.jpg" alt="Foto de perfil de Álex Ricart López, profesional de RRHH, consultoría técnica y transformación digital" data-translate-alt="alt_profile_photo" fetchpriority="high" />
-            </div>
-            <div class="texto-container">
-                <h1>Álex Ricart López</h1>
-                    <button class="lang-btn" data-lang="es" aria-label="Cambiar a español"><img src="img/flag_es.png" alt="Español" class="flag" loading="lazy" /></button>
-                    <button class="lang-btn" data-lang="en" aria-label="Switch to English"><img src="img/flag_en.png" alt="English" class="flag" loading="lazy" /></button>
-                <h3 data-translate="hero_title_1">Profesional de <span class="resaltar">RRHH</span> con 7 años de trayectoria en gestión de talento y formación, y de <span class="resaltar">consultoría técnica</span> en <span class="resaltar">transformación digital</span>. Mi trayectoria combina:</h3>
-                <ul>
-                    <li data-translate="experience_1"><span class="resaltar">RRHH y Talent Acquisition:</span> Selección de talento (incluido perfil IT), formación, orientación profesional y gestión laboral de principio a fin.</li>
-                    <li data-translate="experience_3"><span class="resaltar">Consultoría Técnica y Transformación Digital:</span> Digitalización de procesos, entornos Microsoft 365 (SharePoint, Power Platform), servicios Cloud (Azure/M365), CMS y plataformas de e-learning.</li>
-                    <li data-translate="experience_2"><span class="resaltar">Desarrollo de Software:</span> Aplicaciones web a medida con HTML, CSS, JavaScript, TypeScript, PHP, SQL, Node.js, Angular, Ionic, Java, C#, WordPress.</li>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#sobre-mi" data-translate="nav_about">Sobre mí</a></li>
+                    <li><a href="#experiencia" data-translate="nav_experience">Experiencia</a></li>
+                    <li><a href="#formacion" data-translate="nav_education">Formación</a></li>
+                    <li><a href="#competencias" data-translate="nav_skills">Competencias</a></li>
+                    <li><a href="#proyectos" data-translate="nav_projects">Proyectos</a></li>
+                    <li><a href="#contacto" data-translate="nav_contact">Contacto</a></li>
                 </ul>
-                <h3 data-translate="hero_title_2">Este enfoque me permite trabajar con el área técnica y con las personas al mismo tiempo, y que los procesos digitales se adopten y funcionen.</h3>
-                <a href="CV/Alex_Ricart_Lopez_CV_ES.pdf" target="_blank" class="btn-download" data-translate="download_cv_es">CV - Español</a>
-                <a href="CV/Alex_Ricart_Lopez_CV_EN.pdf" target="_blank" class="btn-download" data-translate="download_cv_en">CV - Inglés</a>
 
+                <div class="nav-actions">
+                    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                        <button class="lang-btn" data-lang="es" aria-label="Cambiar a español">ES</button>
+                        <button class="lang-btn" data-lang="en" aria-label="Switch to English">EN</button>
+                    </div>
+                    <button id="theme-toggle" class="icon-btn" aria-label="Cambiar a modo claro" data-label-light="aria_theme_light" data-label-dark="aria_theme_dark">
+                        <svg class="icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                        <svg class="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    </button>
+                    <a href="#contacto" class="btn btn-primary btn-sm" data-translate="nav_cta">Contactar</a>
+                </div>
             </div>
-        </div>
+        </nav>
     </header>
 
-    <!--SECCIONES-->
+    <main id="contenido">
+
+    <!--HERO / SOBRE MÍ-->
+
+    <section id="sobre-mi" class="hero container" aria-labelledby="hero-title">
+        <div class="hero-text">
+            <p class="eyebrow" data-translate="hero_eyebrow">RRHH · Consultoría técnica · Desarrollo</p>
+            <h1 id="hero-title" data-translate="hero_heading">Tecnología que las <span class="accent">personas</span> adoptan de verdad.</h1>
+            <p class="lead" data-translate="hero_lead">7 años entre la gestión de talento, la formación y la consultoría técnica. Digitalizo procesos en Microsoft 365 y desarrollo las aplicaciones que hacen falta para que funcionen.</p>
+            <div class="hero-actions">
+                <a href="#contacto" class="btn btn-primary" data-translate="hero_cta_contact">Hablemos</a>
+                <a href="CV/Alex_Ricart_Lopez_CV_ES.pdf" target="_blank" rel="noopener" class="btn btn-ghost" data-translate-href="cv_file">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                    <span data-translate="hero_cta_cv">Descargar CV</span>
+                </a>
+            </div>
+        </div>
+        <figure class="hero-photo card">
+            <img src="img/fotoperfil.jpg" alt="Foto de perfil de Álex Ricart López, profesional de RRHH, consultoría técnica y transformación digital" data-translate-alt="alt_profile_photo" width="900" height="900" fetchpriority="high">
+            <figcaption>
+                <span class="label" data-translate="hero_now_label">Actualmente</span>
+                <strong data-translate="experience_coordinator_it">Coordinador de Proyectos IT</strong>
+                <span class="muted">Fundación Esplai</span>
+            </figcaption>
+        </figure>
+    </section>
+
+    <!--ÁREAS-->
+
+    <section class="areas container" aria-label="Áreas de trabajo" data-translate-aria="aria_areas">
+        <article class="card area area-main reveal">
+            <p class="eyebrow" data-translate="area_consulting_label">01 · Consultoría</p>
+            <h2 data-translate="area_consulting_title">Consultoría técnica y transformación digital</h2>
+            <p class="muted" data-translate="area_consulting_desc">Digitalización de procesos, arquitectura Microsoft 365, servicios Cloud, CMS y plataformas de e-learning.</p>
+            <ul class="chips" aria-label="Herramientas">
+                <li>SharePoint</li><li>Power Platform</li><li>Azure</li><li>Copilot</li><li>Moodle</li><li>WordPress</li>
+            </ul>
+        </article>
+        <div class="areas-side">
+            <article class="card area reveal">
+                <p class="eyebrow" data-translate="area_people_label">02 · Personas</p>
+                <h2 data-translate="area_people_title">RRHH y Talent Acquisition</h2>
+                <p class="muted" data-translate="area_people_desc">Selección (incluido perfil IT), formación, orientación profesional y gestión laboral.</p>
+            </article>
+            <article class="card area reveal">
+                <p class="eyebrow" data-translate="area_code_label">03 · Código</p>
+                <h2 data-translate="area_code_title">Desarrollo de software</h2>
+                <p class="muted" data-translate="area_code_desc">Aplicaciones web a medida con Angular, Ionic, TypeScript, PHP, Node.js, SQL, Java y C#.</p>
+            </article>
+        </div>
+    </section>
 
     <!--EXPERIENCIA-->
 
-    <section id="experiencia" aria-labelledby="exp-title">
-        <h2 id="exp-title" data-translate="experience_title">💼 Experiencia</h2>
-        <ul>
-            <li>
-                <div class="exp-header">
-                    <img src="img/experiencia-dev.png" alt="" loading="lazy" />
+    <section id="experiencia" class="section" aria-labelledby="exp-title">
+        <div class="container">
+            <header class="section-head reveal">
+                <p class="eyebrow" data-translate="nav_experience">Experiencia</p>
+                <h2 id="exp-title" data-translate="experience_heading">Dónde he trabajado</h2>
+            </header>
+            <ol class="timeline">
+                <li class="timeline-item reveal">
                     <h3 data-translate="experience_coordinator_it">Coordinador de Proyectos IT</h3>
-                </div>
-                <p data-translate="experience_coordinator_it_description"><span class="exp-meta"><strong>2024 - Actualidad</strong> | Fundación Esplai</span> Coordinación de <strong>proyectos de formación y consultoría técnica</strong> con equipos de formadores y Administración Pública: presentación, ejecución y justificación. <strong>Digitalización de procesos</strong> (Kit Digital, Red.es), desarrollo de aplicaciones a medida, arquitectura <strong>Microsoft 365</strong> y plataformas CMS / e-learning (WordPress, Moodle).</p>
-            </li>
-            <li>
-                <div class="exp-header">
-                    <img src="img/experiencia-orientacion.png" alt="" loading="lazy" />
+                    <p data-translate="experience_coordinator_it_description"><span class="exp-meta"><strong>2024 - Actualidad</strong> | Fundación Esplai</span> Coordinación de <strong>proyectos de formación y consultoría técnica</strong> con equipos de formadores y Administración Pública: presentación, ejecución y justificación. <strong>Digitalización de procesos</strong> (Kit Digital, Red.es), desarrollo de aplicaciones a medida, arquitectura <strong>Microsoft 365</strong> y plataformas CMS / e-learning (WordPress, Moodle).</p>
+                </li>
+                <li class="timeline-item reveal">
                     <h3 data-translate="experience_training_technician">Técnico de Programas de Formación</h3>
-                </div>
-                <p data-translate="experience_training_technician_description"><span class="exp-meta"><strong>2023 - 2024</strong> | Fundación Esplai</span> Impartición y tutorización en <strong>competencias digitales, alfabetización TIC y programación web</strong> (grupos de 15-20 participantes). Orientación y prospección profesional, y gestión de herramientas <strong>Moodle, GALILEU y GIA</strong>.</p>
-            </li>
-            <li>
-                <div class="exp-header">
-                    <img src="img/experiencia-rrhh.png" alt="" loading="lazy" />
+                    <p data-translate="experience_training_technician_description"><span class="exp-meta"><strong>2023 - 2024</strong> | Fundación Esplai</span> Impartición y tutorización en <strong>competencias digitales, alfabetización TIC y programación web</strong> (grupos de 15-20 participantes). Orientación y prospección profesional, y gestión de herramientas <strong>Moodle, GALILEU y GIA</strong>.</p>
+                </li>
+                <li class="timeline-item reveal">
                     <h3 data-translate="experience_hr_ta">Técnico de Selección y RRHH | Talent Acquisition Specialist</h3>
-                </div>
-                <p data-translate="experience_hr_ta_description"><span class="exp-meta"><strong>2019 - 2023</strong> | Grupo IMAN - Manpower</span> Selección 360º con especial énfasis en <strong>perfiles IT</strong>, definición de perfiles con responsables técnicos, evaluación de competencias y <strong>gestión laboral completa</strong> (contratos, nóminas y Seguridad Social).</p>
-            </li>
-
-        </ul>
-    </section>
-
-    <!--FORMACIÓN-->
-
-    <section id="formacion" aria-labelledby="edu-title">
-        <h2 id="edu-title" data-translate="education_title">🎓 Formación</h2>
-        <ul>
-            <li>
-                <div>
-                    <h3 data-translate="education_app_development">Desarrollo de Aplicaciones Híbridas con Android, iOS y Progressive Web Apps (PWA)</h3>
-                    <p><strong>Bootcamp</strong> <br />2026 | CIFO</p>
-                </div>
-                <img src="img/formacion-apps.png" alt="" loading="lazy" />
-            </li>
-            <li>
-                <div>
-                    <h3 data-translate="education_web_development">Desarrollo de Aplicaciones Web</h3>
-                    <p><strong>CFGS</strong> <br />2023 - 2025 | ILERNA</p>
-                </div>
-                <img src="img/formacion-daw.png" alt="" loading="lazy" />
-            </li>
-            <li>
-                <div>
-                    <h3 data-translate="education_hr_management">Dirección y Gestión de RRHH</h3>
-                    <p data-translate="education_hr_management_description"><strong>Máster Universitario</strong> <br />2019 - 2021 | UOC</p>
-                </div>
-                <img src="img/formacion-rrhh.png" alt="" loading="lazy" />
-            </li>
-            <li>
-                <div>
-                    <h3 data-translate="education_psychology">Psicología</h3>
-                    <p data-translate="education_psychology_description"><strong>Grado Universitario</strong> <br />2015 - 2019 | UAB</p>
-                </div>
-                <img src="img/formacion-psicologia.png" alt="" loading="lazy" />
-            </li>
-        </ul>
-    </section>
-
-    <!--HABILIDADES-->
-
-    <section id="habilidades" class="proyectoscerthabilidades" aria-labelledby="soft-title">
-        <h2 id="soft-title" data-translate="soft_skills_title">🧠 Habilidades</h2>
-
-        <div class="carousel-container">
-            <button class="carousel-btn prev" aria-label="Anterior" data-translate-aria="aria_carousel_prev">&#10094;</button>
-
-            <div class="carousel">
-                <div class="carousel-card skill-card">
-                    <h3 data-translate="soft_skills_assertiveness">Asertividad</h3>
-                    <img src="img/asertividad.png" alt="" class="card-img" loading="lazy" />
-                </div>
-
-                <div class="carousel-card skill-card">
-                    <h3 data-translate="soft_skills_resilience">Resiliencia</h3>
-                    <img src="img/resiliencia.png" alt="" class="card-img" loading="lazy" />
-                </div>
-
-                <div class="carousel-card skill-card">
-                    <h3 data-translate="soft_skills_proactivity">Proactividad</h3>
-                    <img src="img/proactividad.png" alt="" class="card-img" loading="lazy" />
-                </div>
-
-                <div class="carousel-card skill-card">
-                    <h3 data-translate="soft_skills_creativity">Creatividad</h3>
-                    <img src="img/creatividad.png" alt="" class="card-img" loading="lazy" />
-                </div>
-
-                <div class="carousel-card skill-card">
-                    <h3 data-translate="soft_skills_problem_solving">Resolución de problemas</h3>
-                    <img src="img/resolutivo.png" alt="" class="card-img" loading="lazy" />
-                </div>
-
-                <div class="carousel-card skill-card">
-                    <h3 data-translate="soft_skills_social">Habilidades sociales</h3>
-                    <img src="img/social.png" alt="" class="card-img" loading="lazy" />
-                </div>
-
-            </div>
-            <button class="carousel-btn next" aria-label="Siguiente" data-translate-aria="aria_carousel_next">&#10095;</button>
-
+                    <p data-translate="experience_hr_ta_description"><span class="exp-meta"><strong>2019 - 2023</strong> | Grupo IMAN - Manpower</span> Selección 360º con especial énfasis en <strong>perfiles IT</strong>, definición de perfiles con responsables técnicos, evaluación de competencias y <strong>gestión laboral completa</strong> (contratos, nóminas y Seguridad Social).</p>
+                </li>
+            </ol>
         </div>
     </section>
 
-    <!--TECH-->
+    <!--FORMACIÓN Y CERTIFICACIONES-->
 
-    <section id="stack-tecnologico" aria-labelledby="stack-title">
-        <h2 id="stack-title" data-translate="stack_title">💻 Conocimientos Técnicos</h2>
-        <div class="stack-container">
-            <h3 class="stack-group" data-translate="stack_group_hrtech">HR Tech / Digital</h3>
-            <div class="stack-item">
-                <h3>Microsoft 365</h3>
-                <img src="img/microsoft365.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>SharePoint</h3>
-                <img src="img/sharepoint.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>Power Platform</h3>
-                <img src="img/powerplatform.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>Azure</h3>
-                <img src="img/stack/azure.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>Copilot</h3>
-                <img src="img/copilot.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>Moodle</h3>
-                <img src="img/stack/moodle.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>Google</h3>
-                <img src="img/stack/google.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>LinkedIn Recruiter</h3>
-                <img src="img/stack/linkedin.svg" alt="" loading="lazy" />
-            </div>
+    <section id="formacion" class="section" aria-labelledby="edu-title">
+        <div class="container">
+            <header class="section-head reveal">
+                <p class="eyebrow" data-translate="nav_education">Formación</p>
+                <h2 id="edu-title" data-translate="education_heading">Formación académica</h2>
+            </header>
+            <ul class="edu-grid">
+                <li class="card edu-item reveal">
+                    <h3 data-translate="education_app_development">Desarrollo de Aplicaciones Híbridas con Android, iOS y Progressive Web Apps (PWA)</h3>
+                    <p data-translate="education_app_development_description"><strong>Bootcamp</strong> <br />2026 | CIFO</p>
+                </li>
+                <li class="card edu-item reveal">
+                    <h3 data-translate="education_web_development">Desarrollo de Aplicaciones Web</h3>
+                    <p data-translate="education_web_development_description"><strong>CFGS</strong> <br />2023 - 2025 | ILERNA</p>
+                </li>
+                <li class="card edu-item reveal">
+                    <h3 data-translate="education_hr_management">Dirección y Gestión de RRHH</h3>
+                    <p data-translate="education_hr_management_description"><strong>Máster Universitario</strong> <br />2019 - 2021 | UOC</p>
+                </li>
+                <li class="card edu-item reveal">
+                    <h3 data-translate="education_psychology">Psicología</h3>
+                    <p data-translate="education_psychology_description"><strong>Grado Universitario</strong> <br />2015 - 2019 | UAB</p>
+                </li>
+            </ul>
 
-            <h3 class="stack-group" data-translate="stack_group_dev">Desarrollo</h3>
-            <div class="stack-item">
-                <h3>HTML</h3>
-                <img src="img/stack/html5.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>CSS</h3>
-                <img src="img/stack/css3.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>JavaScript</h3>
-                <img src="img/stack/javascript.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>TypeScript</h3>
-                <img src="img/stack/typescript.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>Java</h3>
-                <img src="img/stack/java.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>C#</h3>
-                <img src="img/stack/csharp.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>PHP</h3>
-                <img src="img/stack/php.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>SQL</h3>
-                <img src="img/stack/mysql.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>Node.js</h3>
-                <img src="img/stack/nodejs.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>Angular</h3>
-                <img src="img/stack/angular.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>Ionic</h3>
-                <img src="img/stack/ionic.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>VS Code</h3>
-                <img src="img/stack/vscode.svg" alt="" loading="lazy" />
-            </div>
-            <div class="stack-item">
-                <h3>WordPress</h3>
-                <img src="img/stack/wordpress.svg" alt="" loading="lazy" />
+            <h3 id="certificaciones" class="subhead reveal" data-translate="certification_title">Certificaciones</h3>
+            <ul class="cert-grid">
+                <li class="card cert-card reveal">
+                    <img src="cursos/desarrollo-ia.webp" alt="Certificación de Desarrollo con IA" data-translate-alt="alt_cert_ia" loading="lazy">
+                    <div>
+                        <h4 data-translate="certification_ia_title">Desarrollo con IA</h4>
+                        <p class="muted" data-translate="certification_ia_description">Desarrollo con agentes de IA.</p>
+                        <a href="https://drive.google.com/file/d/1zwCwMD7Q8go0jGmycafaKFa7IrcZzMvJ/view?usp=sharing" target="_blank" rel="noopener" class="text-link" data-translate="certification_link">Ver certificado →</a>
+                    </div>
+                </li>
+                <li class="card cert-card reveal">
+                    <img src="cursos/ai-skills-microsoft.webp" alt="Certificación AI Skills Microsoft" data-translate-alt="alt_cert_aiskills" loading="lazy">
+                    <div>
+                        <h4>AI Skills</h4>
+                        <p class="muted" data-translate="certification_aiskills_description">Inteligencia Artificial en ecosistema Microsoft.</p>
+                        <a href="https://www.credly.com/badges/3ef9f7a9-3864-4ca2-8dce-739baf6899a2/linked_in_profile" target="_blank" rel="noopener" class="text-link" data-translate="certification_link">Ver certificado →</a>
+                    </div>
+                </li>
+                <li class="card cert-card reveal">
+                    <img src="cursos/Curso HTML.jpg" alt="Certificación de curso de HTML" data-translate-alt="alt_cert_html" loading="lazy">
+                    <div>
+                        <h4>HTML</h4>
+                        <p class="muted" data-translate="certification_html_description">Introducción al desarrollo web con HTML.</p>
+                        <a href="https://drive.google.com/file/d/1W-efzUmWB5j4baRbXLoNwxtDoQrpw7ta/view?usp=sharing" target="_blank" rel="noopener" class="text-link" data-translate="certification_link">Ver certificado →</a>
+                    </div>
+                </li>
+                <li class="card cert-card reveal">
+                    <img src="cursos/Curso CSS.jpg" alt="Certificación de curso de CSS" data-translate-alt="alt_cert_css" loading="lazy">
+                    <div>
+                        <h4>CSS</h4>
+                        <p class="muted" data-translate="certification_css_description">Introducción al diseño web con CSS.</p>
+                        <a href="https://drive.google.com/file/d/1ONq12HPxYZl1idGzIFO44Z7WBzIHwBP4/view?usp=sharing" target="_blank" rel="noopener" class="text-link" data-translate="certification_link">Ver certificado →</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!--COMPETENCIAS: HABILIDADES Y CONOCIMIENTOS TÉCNICOS-->
+
+    <section id="competencias" class="section" aria-labelledby="skills-title">
+        <div class="container">
+            <header class="section-head reveal">
+                <p class="eyebrow" data-translate="nav_skills">Competencias</p>
+                <h2 id="skills-title" data-translate="skills_heading">Habilidades y herramientas</h2>
+            </header>
+            <div class="skills-grid">
+                <div class="card skills-group reveal">
+                    <h3 data-translate="nav_soft_skills">Habilidades</h3>
+                    <ul class="chips">
+                        <li data-translate="soft_skills_assertiveness">Asertividad</li>
+                        <li data-translate="soft_skills_resilience">Resiliencia</li>
+                        <li data-translate="soft_skills_proactivity">Proactividad</li>
+                        <li data-translate="soft_skills_creativity">Creatividad</li>
+                        <li data-translate="soft_skills_problem_solving">Resolución de problemas</li>
+                        <li data-translate="soft_skills_social">Habilidades sociales</li>
+                    </ul>
+                </div>
+                <div class="card skills-group reveal">
+                    <h3 data-translate="stack_group_hrtech">HR Tech / Digital</h3>
+                    <ul class="chips chips-logo">
+                        <li><img src="img/microsoft365.svg" alt="" loading="lazy">Microsoft 365</li>
+                        <li><img src="img/sharepoint.svg" alt="" loading="lazy">SharePoint</li>
+                        <li><img src="img/powerplatform.svg" alt="" loading="lazy">Power Platform</li>
+                        <li><img src="img/stack/azure.svg" alt="" loading="lazy">Azure</li>
+                        <li><img src="img/copilot.svg" alt="" loading="lazy">Copilot</li>
+                        <li><img src="img/stack/moodle.svg" alt="" loading="lazy">Moodle</li>
+                        <li><img src="img/stack/google.svg" alt="" loading="lazy">Google</li>
+                        <li><img src="img/stack/linkedin.svg" alt="" loading="lazy">LinkedIn Recruiter</li>
+                    </ul>
+                </div>
+                <div class="card skills-group skills-wide reveal">
+                    <h3 data-translate="stack_group_dev">Desarrollo</h3>
+                    <ul class="chips chips-logo">
+                        <li><img src="img/stack/html5.svg" alt="" loading="lazy">HTML</li>
+                        <li><img src="img/stack/css3.svg" alt="" loading="lazy">CSS</li>
+                        <li><img src="img/stack/javascript.svg" alt="" loading="lazy">JavaScript</li>
+                        <li><img src="img/stack/typescript.svg" alt="" loading="lazy">TypeScript</li>
+                        <li><img src="img/stack/angular.svg" alt="" loading="lazy">Angular</li>
+                        <li><img src="img/stack/ionic.svg" alt="" loading="lazy">Ionic</li>
+                        <li><img src="img/stack/nodejs.svg" alt="" loading="lazy">Node.js</li>
+                        <li><img src="img/stack/php.svg" alt="" loading="lazy">PHP</li>
+                        <li><img src="img/stack/mysql.svg" alt="" loading="lazy">SQL</li>
+                        <li><img src="img/stack/java.svg" alt="" loading="lazy">Java</li>
+                        <li><img src="img/stack/csharp.svg" alt="" loading="lazy">C#</li>
+                        <li><img src="img/stack/wordpress.svg" alt="" loading="lazy">WordPress</li>
+                        <li><img src="img/stack/vscode.svg" alt="" loading="lazy">VS Code</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
 
     <!--PROYECTOS-->
 
-    <section id="proyectos" class="proyectoscerthabilidades" aria-labelledby="proj-title">
-        <h2 id="proj-title" data-translate="projects_title">📊 Proyectos</h2>
-        
-        <div class="carousel-container">
-            <button class="carousel-btn prev" aria-label="Anterior" data-translate-aria="aria_carousel_prev">&#10094;</button>
-
-            <div class="carousel">
-
-
-
-                <div class="carousel-card project-card" tabindex="0" role="button"
-                     data-project-title="Orienta IT"
-                     data-project-desc="project_orientait_description"
-                     data-project-img="img/orientait.png"
-                     data-project-links='[{"url":"https://orientait.free.nf","label":"project_link"},{"url":"https://drive.google.com/file/d/1X0cAoG5p38SKUeQeRjZLC5tH4geIKTo_/view?usp=sharing","label":"project_video"}]'>
-                    <img src="img/orientait.png" alt="Captura de Orienta IT, plataforma web para el sector IT" data-translate-alt="alt_project_orientait" class="card-img" loading="lazy" />
-                    <h3>Orienta IT</h3>
-                    <p class="card-preview" data-translate="project_orientait_preview">Plataforma web que busca cubrir necesidades de empresas y candidatos del sector IT...</p>
-                    <span class="card-cta" data-translate="project_see_more">Ver más</span>
+    <section id="proyectos" class="section" aria-labelledby="proj-title">
+        <div class="container">
+            <header class="section-head section-head-split reveal">
+                <div>
+                    <p class="eyebrow" data-translate="nav_projects">Proyectos</p>
+                    <h2 id="proj-title" data-translate="projects_heading">Lo que he construido</h2>
                 </div>
+                <p class="muted" data-translate="projects_lead">Aplicaciones reales, desde la idea hasta el despliegue. Pulsa en cualquiera para ver el detalle, la demo y el vídeo.</p>
+            </header>
 
-                <div class="carousel-card project-card" tabindex="0" role="button"
-                     data-project-title="Momitos Handmade"
-                     data-project-desc="project_momitos_description"
-                     data-project-img="img/momitos.png"
-                     data-project-links='[{"url":"https://momitoshandmade.web.app/","label":"project_link"},{"url":"https://drive.google.com/file/d/1fN6JJMcb5DM--MyVH8zJhNXlfzHpPHUO/view?usp=drive_link","label":"project_video"}]'>
-                    <img src="img/momitos.png" alt="Captura de Momitos Handmade, plataforma web de productos artesanales" data-translate-alt="alt_project_momitos" class="card-img" loading="lazy" />
+            <article class="card project-card project-featured reveal" tabindex="0" role="button"
+                 data-project-desc="project_momitos_description"
+                 data-project-links='[{"url":"https://momitoshandmade.web.app/","label":"project_link"},{"url":"https://drive.google.com/file/d/1fN6JJMcb5DM--MyVH8zJhNXlfzHpPHUO/view?usp=drive_link","label":"project_video"}]'>
+                <img class="img-on-light" src="img/momitos.png" alt="Captura de Momitos Handmade, plataforma web de productos artesanales" data-translate-alt="alt_project_momitos" loading="lazy">
+                <div class="project-body">
+                    <p class="eyebrow" data-translate="projects_featured">Destacado</p>
                     <h3>Momitos Handmade</h3>
-                    <p class="card-preview" data-translate="project_momitos_preview">Plataforma web diseñada para exhibir y gestionar los productos artesanales...</p>
-                    <span class="card-cta" data-translate="project_see_more">Ver más</span>
+                    <p class="muted" data-translate="project_momitos_short">Tienda online de productos artesanales. PWA con soporte offline y backend en Supabase con pedidos por email.</p>
+                    <p class="tags">Angular · Ionic · Supabase · PWA</p>
+                    <span class="text-link" data-translate="project_view">Ver proyecto →</span>
                 </div>
+            </article>
 
-                <div class="carousel-card project-card" tabindex="0" role="button"
-                     data-project-title="Ghost Signals"
+            <div class="project-grid">
+                <article class="card project-card reveal" tabindex="0" role="button"
+                     data-project-desc="project_orientait_description"
+                     data-project-links='[{"url":"https://orientait.free.nf","label":"project_link"},{"url":"https://drive.google.com/file/d/1X0cAoG5p38SKUeQeRjZLC5tH4geIKTo_/view?usp=sharing","label":"project_video"}]'>
+                    <img src="img/orientait.png" alt="Captura de Orienta IT, plataforma web para el sector IT" data-translate-alt="alt_project_orientait" loading="lazy">
+                    <div class="project-body">
+                        <h3>Orienta IT</h3>
+                        <p class="muted" data-translate="project_orientait_short">Plataforma que conecta empresas y candidatos del sector IT.</p>
+                        <p class="tags">PHP · MySQL · JavaScript</p>
+                    </div>
+                </article>
+
+                <article class="card project-card reveal" tabindex="0" role="button"
                      data-project-desc="project_ghostsignals_description"
-                     data-project-img="img/ghostsignals.png"
                      data-project-links='[{"url":"https://ghostsignals.web.app/","label":"project_link"},{"url":"https://drive.google.com/file/d/1ch0-veaU8KjRmY9WhNXoyDYtoH3EmrcE/view?usp=sharing","label":"project_video"}]'>
-                    <img src="img/ghostsignals.png" alt="Captura de la aplicación Ghost Signals" data-translate-alt="alt_project_ghostsignals" class="card-img" loading="lazy" />
-                    <h3>Ghost Signals</h3>
-                    <p class="card-preview" data-translate="project_ghostsignals_preview">Aplicación de geolocalización desarrollada con Ionic y Angular que permite...</p>
-                    <span class="card-cta" data-translate="project_see_more">Ver más</span>
-                </div>
-                
-                <div class="carousel-card project-card" tabindex="0" role="button"
-                     data-project-title="BVDGET"
+                    <img src="img/ghostsignals.png" alt="Captura de la aplicación Ghost Signals" data-translate-alt="alt_project_ghostsignals" loading="lazy">
+                    <div class="project-body">
+                        <h3>Ghost Signals</h3>
+                        <p class="muted" data-translate="project_ghostsignals_short">Geolocalización: crea y descubre puntos de interés en un mapa.</p>
+                        <p class="tags">Ionic · Angular · Leaflet</p>
+                    </div>
+                </article>
+
+                <article class="card project-card reveal" tabindex="0" role="button"
                      data-project-desc="project_bvdget_description"
-                     data-project-img="img/bvdget.jpg"
                      data-project-links='[{"url":"https://drive.google.com/drive/folders/1uxKoLVPGYUJxNOn4QvVkJnKRIyCi_nH4?usp=sharing","label":"project_bvdget_see_more"}]'>
-                    <img src="img/bvdget.jpg" alt="Captura de la aplicación BVDGET" data-translate-alt="alt_project_bvdget" class="card-img" loading="lazy" />
-                    <h3>BVDGET</h3>
-                    <p class="card-preview" data-translate="project_bvdget_preview">Aplicación de gestión financiera individual y en grupo desarrollada con Angular e Ionic...</p>
-                    <span class="card-cta" data-translate="project_see_more">Ver más</span>
-                </div>
+                    <img src="img/bvdget.jpg" alt="Captura de la aplicación BVDGET" data-translate-alt="alt_project_bvdget" loading="lazy">
+                    <div class="project-body">
+                        <h3>BVDGET</h3>
+                        <p class="muted" data-translate="project_bvdget_short">Finanzas personales y de grupo, con gráficos y modo offline.</p>
+                        <p class="tags">Angular · Firebase · Chart.js</p>
+                    </div>
+                </article>
 
-                <div class="carousel-card project-card" tabindex="0" role="button"
-                     data-project-title="TO-DO APP"
+                <article class="card project-card reveal" tabindex="0" role="button"
                      data-project-desc="project_angularcrud_description"
-                     data-project-img="img/todolist.png"
                      data-project-links='[{"url":"https://alexrilodev-to-do-list.vercel.app/","label":"project_link"},{"url":"https://drive.google.com/file/d/1z9tiH6WoJ5wbMRNi658bTj7E1NZDtSL0/view?usp=sharing","label":"project_video"}]'>
-                    <img src="img/todolist.png" alt="Captura de la TO-DO APP desarrollada con Angular" data-translate-alt="alt_project_todo" class="card-img" loading="lazy" />
-                    <h3>TO-DO APP</h3>
-                    <p class="card-preview" data-translate="project_angularcrud_preview">Aplicación web para gestionar tareas pendientes desarrollada con Angular...</p>
-                    <span class="card-cta" data-translate="project_see_more">Ver más</span>
-                </div>
-                
+                    <img src="img/todolist.png" alt="Captura de la TO-DO APP desarrollada con Angular" data-translate-alt="alt_project_todo" loading="lazy">
+                    <div class="project-body">
+                        <h3>TO-DO APP</h3>
+                        <p class="muted" data-translate="project_angularcrud_short">Gestor de tareas CRUD con Signals y enrutamiento dinámico.</p>
+                        <p class="tags">Angular · Signals · Routing</p>
+                    </div>
+                </article>
+            </div>
 
-
-
-
-                <div class="carousel-card project-card" tabindex="0" role="button"
-                     data-project-title="Portfolio personalizado"
+            <h3 class="subhead reveal" data-translate="projects_others">Otros proyectos</h3>
+            <div class="project-grid project-grid-compact">
+                <article class="card project-card project-compact reveal" tabindex="0" role="button"
                      data-project-desc="project_portfolio_description"
-                     data-project-img="img/portfolio.png"
                      data-project-links='[{"url":"https://github.com/alexrilodev/miportfolio","label":"project_repository"}]'>
-                    <img src="img/portfolio.png" alt="Captura del portfolio personalizado de Álex Ricart López" data-translate-alt="alt_project_portfolio" class="card-img" loading="lazy" />
-                    <h3 data-translate="project_portfolio_title">Portfolio personalizado</h3>
-                    <p class="card-preview" data-translate="project_portfolio_preview">Proyecto de desarrollo web de mi portfolio actual. Desarrollado con HTML, CSS, JavaScript...</p>
-                    <span class="card-cta" data-translate="project_see_more">Ver más</span>
-                </div>
-
-                <div class="carousel-card project-card" tabindex="0" role="button"
-                     data-project-title="Juego Piedra, Papel, Tijeras"
+                    <img src="img/portfolio.png" alt="Captura del portfolio personalizado de Álex Ricart López" data-translate-alt="alt_project_portfolio" loading="lazy">
+                    <div class="project-body">
+                        <h3 data-translate="project_portfolio_title">Portfolio personalizado</h3>
+                        <p class="tags">HTML · CSS · JavaScript</p>
+                    </div>
+                </article>
+                <article class="card project-card project-compact reveal" tabindex="0" role="button"
                      data-project-desc="project_rock_paper_scissors_description"
-                     data-project-img="img/proyectopiedrapapeltijeras.png"
                      data-project-links='[{"url":"https://alexrilodev.github.io/piedrapapeltijeras","label":"project_link"},{"url":"https://drive.google.com/file/d/1ga7DFM4WcTy_IMHo8dJiHMrAyTqx9CX5/view?usp=sharing","label":"project_video"}]'>
-                    <img src="img/proyectopiedrapapeltijeras.png" alt="Captura del juego Piedra, Papel, Tijeras" data-translate-alt="alt_project_rps" class="card-img" loading="lazy" />
-                    <h3 data-translate="project_rock_paper_scissors_title">Juego Piedra, Papel, Tijeras</h3>
-                    <p class="card-preview" data-translate="project_rock_paper_scissors_preview">Juego interactivo de Piedra, Papel, Tijeras desarrollado con HTML, CSS y JavaScript...</p>
-                    <span class="card-cta" data-translate="project_see_more">Ver más</span>
-                </div>
-
+                    <img src="img/proyectopiedrapapeltijeras.png" alt="Captura del juego Piedra, Papel, Tijeras" data-translate-alt="alt_project_rps" loading="lazy">
+                    <div class="project-body">
+                        <h3 data-translate="project_rock_paper_scissors_title">Juego Piedra, Papel, Tijeras</h3>
+                        <p class="tags">HTML · CSS · JavaScript</p>
+                    </div>
+                </article>
             </div>
-            <button class="carousel-btn next" aria-label="Siguiente" data-translate-aria="aria_carousel_next">&#10095;</button>
-
-        </div>
-    </section>
-
-    <!--CERTIFICACIONES-->
-
-    <section id="certificaciones" class="proyectoscerthabilidades" aria-labelledby="cert-title">
-        <h2 id="cert-title" data-translate="certification_title">🥇 Certificaciones</h2>
-
-        <div class="carousel-container">
-            <button class="carousel-btn prev" aria-label="Anterior" data-translate-aria="aria_carousel_prev">&#10094;</button>
-            
-            <div class="carousel">
-                <div class="carousel-card cert-card">
-                    <img src="cursos/desarrollo-ia.webp" alt="Certificación de Desarrollo con IA" data-translate-alt="alt_cert_ia" class="card-img" loading="lazy" />
-                    <h3 data-translate="certification_ia_title">Desarrollo con IA</h3>
-                    <p data-translate="certification_ia_description">Desarrollo con agentes de IA.</p>
-                    <a href="https://drive.google.com/file/d/1zwCwMD7Q8go0jGmycafaKFa7IrcZzMvJ/view?usp=sharing" target="_blank" class="card-link" data-translate="certification_link">🌐 Link certificación</a>
-                </div>
-                <div class="carousel-card cert-card">
-                    <img src="cursos/ai-skills-microsoft.webp" alt="Certificación AI Skills Microsoft" data-translate-alt="alt_cert_aiskills" class="card-img" loading="lazy" />
-                    <h3>AI Skills</h3>
-                    <p data-translate="certification_aiskills_description">Inteligencia Artificial en ecosistema Microsoft.</p>
-                    <a href="https://www.credly.com/badges/3ef9f7a9-3864-4ca2-8dce-739baf6899a2/linked_in_profile" target="_blank" class="card-link" data-translate="certification_link">🌐 Link certificación</a>
-                </div>
-                <div class="carousel-card cert-card">
-                    <img src="cursos/Curso HTML.jpg" alt="Certificación de curso de HTML" data-translate-alt="alt_cert_html" class="card-img" loading="lazy" />
-                    <h3>HTML</h3>
-                    <p data-translate="certification_html_description">Introducción al desarrollo web con HTML.</p>
-                    <a href="https://drive.google.com/file/d/1W-efzUmWB5j4baRbXLoNwxtDoQrpw7ta/view?usp=sharing" target="_blank" class="card-link" data-translate="certification_link">🌐 Link certificación</a>
-                </div>
-
-                <div class="carousel-card cert-card">
-                    <img src="cursos/Curso CSS.jpg" alt="Certificación de curso de CSS" data-translate-alt="alt_cert_css" class="card-img" loading="lazy" />
-                    <h3>CSS</h3>
-                    <p data-translate="certification_css_description">Introducción al diseño web con CSS.</p>
-                    <a href="https://drive.google.com/file/d/1ONq12HPxYZl1idGzIFO44Z7WBzIHwBP4/view?usp=sharing" target="_blank" class="card-link" data-translate="certification_link">🌐 Link certificación</a>
-                </div>            
-            </div>
-            <button class="carousel-btn next" aria-label="Siguiente" data-translate-aria="aria_carousel_next">&#10095;</button>
-
         </div>
     </section>
 
     <!--CONTACTO-->
 
-    <section id="contacto" aria-labelledby="contact-title">
-        <h2 id="contact-title" data-translate="contact_title">💬 Contacto</h2>
-        <div class="contacto-container">
-            <div class="contacto-item">
-                <img src="img/phone.png" alt="" loading="lazy" />
-                <p>+34 608 11 02 87</p>
+    <section id="contacto" class="section" aria-labelledby="contact-title">
+        <div class="container contact-grid">
+            <div class="contact-info reveal">
+                <p class="eyebrow" data-translate="nav_contact">Contacto</p>
+                <h2 id="contact-title" data-translate="contact_heading">Hablemos</h2>
+                <p class="lead" data-translate="contact_lead">¿Tienes un proyecto, una vacante o una idea? Escríbeme y te responderé lo antes posible.</p>
+                <ul class="contact-list">
+                    <li>
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                        <a href="mailto:alexricartlopez.job@gmail.com">alexricartlopez.job@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                        <a href="tel:+34608110287">+34 608 11 02 87</a>
+                    </li>
+                    <li>
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        <a href="https://linkedin.com/in/alexrilo" target="_blank" rel="noopener">linkedin.com/in/alexrilo</a>
+                    </li>
+                    <li>
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg>
+                        <a href="https://github.com/alexrilodev" target="_blank" rel="noopener">github.com/alexrilodev</a>
+                    </li>
+                </ul>
             </div>
-            <div class="contacto-item">
-                <img src="img/email.png" alt="" loading="lazy" />
-                <a href="mailto:alexricartlopez.job@gmail.com"><strong>alexricartlopez.job@gmail.com</strong></a>
-            </div>
-            <div class="contacto-item">
-                <img src="img/linkedin.png" alt="" loading="lazy" />
-                <a href="https://linkedin.com/in/alexrilo" target="_blank"><strong>Álex Ricart López</strong></a>
-            </div>
-            <div class="contacto-item">
-                <img src="img/github.png" alt="" loading="lazy" />
-                <a href="https://github.com/alexrilodev" target="_blank"><strong>alexrilodev</strong></a>
-            </div>
-           
-            <form id="formContacto" method="POST" novalidate>
 
-                <h4 data-translate="form_title">📝 Puedes contactarme a través del formulario y te responderé lo antes posible:</h4>
-
-                <label data-translate="form_name" style="font-style: italic;" for="nombre">Nombre</label>
-                <input type="text" id="nombre" name="nombre" required aria-required="true">
-                <br>
-                <label data-translate="form_email" style="font-style: italic;" for="email">Correo electrónico</label>
-                <input type="email" id="email" name="_replyto" required aria-required="true">
-                <br>
-                <label data-translate="form_message" style="font-style: italic;" for="mensaje">Motivo del contacto</label>
-                <textarea id="mensaje" name="mensaje" rows="4" required aria-required="true"></textarea>
-                <br>
-                <input data-translate="form_submit" type="submit" value="Enviar">
-            
-                <div id="statusMessage" style="margin-top: 15px;" aria-live="polite"></div>
+            <form id="formContacto" class="card contact-form reveal" method="POST" novalidate>
+                <h3 data-translate="form_title">Envíame un mensaje</h3>
+                <div class="field">
+                    <label for="nombre" data-translate="form_name">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" autocomplete="name" required aria-required="true">
+                </div>
+                <div class="field">
+                    <label for="email" data-translate="form_email">Correo electrónico</label>
+                    <input type="email" id="email" name="_replyto" autocomplete="email" required aria-required="true">
+                </div>
+                <div class="field">
+                    <label for="mensaje" data-translate="form_message">Motivo del contacto</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" required aria-required="true"></textarea>
+                </div>
+                <input class="btn btn-primary" data-translate="form_submit" type="submit" value="Enviar">
+                <div id="statusMessage" aria-live="polite"></div>
             </form>
-
         </div>
     </section>
+
+    </main>
 
     <!--MODAL PROYECTOS-->
     <div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
         <div class="modal-content">
-            <button class="modal-close" aria-label="Cerrar" data-translate-aria="aria_modal_close">&times;</button>
+            <button class="modal-close icon-btn" aria-label="Cerrar" data-translate-aria="aria_modal_close">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+            <img id="modal-img" src="" alt="" class="modal-img">
             <div class="modal-body">
-                <img id="modal-img" src="" alt="" class="modal-img" />
                 <h2 id="modal-title"></h2>
                 <div id="modal-description"></div>
                 <div id="modal-links"></div>
@@ -475,12 +439,13 @@
         </div>
     </div>
 
-    </main>
-
     <!--FOOTER-->
 
-    <footer>
-        <p>&copy; <span id="current-year"></span> Álex Ricart López</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="current-year"></span> Álex Ricart López</p>
+            <a href="#sobre-mi" class="text-link" data-translate="footer_top">Volver arriba ↑</a>
+        </div>
     </footer>
 
     <script src="script.js"></script>

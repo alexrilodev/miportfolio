@@ -42,13 +42,22 @@ const setLanguage = async (lang) => {
     });
 
     // Atributos traducibles: texto alternativo de imágenes y etiquetas para lectores de pantalla
-    const attributeMap = { 'data-translate-alt': 'alt', 'data-translate-aria': 'aria-label' };
+    // y enlaces que cambian según el idioma (por ejemplo, el CV)
+    const attributeMap = { 'data-translate-alt': 'alt', 'data-translate-aria': 'aria-label', 'data-translate-href': 'href' };
     Object.entries(attributeMap).forEach(([dataAttr, targetAttr]) => {
         document.querySelectorAll(`[${dataAttr}]`).forEach(element => {
             const translation = translations[element.getAttribute(dataAttr)];
             if (translation) element.setAttribute(targetAttr, translation);
         });
     });
+
+    // Marcar el idioma activo en el selector
+    document.querySelectorAll('.lang-btn').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === lang));
+    });
+
+    // Avisar al resto de scripts (tema, modal, formulario) de que hay traducciones nuevas
+    document.dispatchEvent(new CustomEvent('translations:applied', { detail: { lang, translations } }));
 };
 
 // 3. Inicialización y Event Listeners

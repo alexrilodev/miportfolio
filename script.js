@@ -151,8 +151,9 @@ const modalDesc = document.getElementById('modal-description');
 const modalLinks = document.getElementById('modal-links');
 const modalClose = document.querySelector('.modal-close');
 
-// Traducciones缓存
+// Caché de traducciones
 let cachedTranslations = null;
+let lastFocusedElement = null;
 
 const getTranslations = async () => {
   if (cachedTranslations) return cachedTranslations;
@@ -194,8 +195,13 @@ const openModal = async (card) => {
     modalLinks.appendChild(a);
   });
 
+  lastFocusedElement = document.activeElement;
   modal.hidden = false;
-  requestAnimationFrame(() => modal.classList.add('active'));
+  requestAnimationFrame(() => {
+    modal.classList.add('active');
+    // El modal usa visibility: hidden hasta tener .active; mover el foco después
+    if (modalClose) modalClose.focus();
+  });
   document.body.style.overflow = 'hidden';
 };
 
@@ -203,12 +209,41 @@ const closeModal = () => {
   modal.classList.remove('active');
   document.body.style.overflow = '';
   setTimeout(() => { modal.hidden = true; }, 300);
+  // Devolver el foco a la tarjeta que abrió el modal
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+  }
+  lastFocusedElement = null;
 };
 
-// Event listeners para abrir modal
+// Event listeners para abrir modal (ratón y teclado)
 document.querySelectorAll('#proyectos .project-card').forEach(card => {
   card.addEventListener('click', () => openModal(card));
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openModal(card);
+    }
+  });
 });
+
+// Mantener el foco dentro del modal mientras está abierto
+if (modal) {
+  modal.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const focusables = modal.querySelectorAll('button, a[href]');
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+}
 
 // Cerrar modal
 if (modalClose) modalClose.addEventListener('click', closeModal);

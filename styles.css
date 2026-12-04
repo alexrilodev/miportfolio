@@ -466,6 +466,12 @@ section > h2 {
   transform: translateY(-4px);
 }
 
+.project-card:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+  transform: translateY(-4px);
+}
+
 .project-card .card-preview {
   font-size: 0.9rem;
   color: #666;
@@ -550,6 +556,8 @@ section > h2 {
 .modal-overlay.active {
   opacity: 1;
   visibility: visible;
+  /* Visible al instante al abrir para poder mover el foco dentro */
+  transition: opacity 0.3s ease, visibility 0s;
 }
 
 .modal-content {

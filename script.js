@@ -38,23 +38,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Ocultar nav al hacer scroll en escritorio
+  // Escritorio: ocultar nav al bajar y mostrarlo al subir
+  let lastScrollY = window.scrollY;
+  const showNav = () => { nav.style.top = '0'; };
+  const hideNav = () => {
+    // No ocultar si el usuario está navegando con teclado dentro del menú
+    if (nav.querySelector(':focus-visible')) return;
+    nav.style.top = '-80px';
+  };
+
   window.addEventListener('scroll', () => {
-    if (isDesktop) {
-      nav.style.top = '-80px';
+    if (!isDesktop) return;
+    const currentY = window.scrollY;
+    if (currentY < lastScrollY || currentY < 80) {
+      showNav();
+    } else if (currentY > lastScrollY) {
+      hideNav();
     }
+    lastScrollY = currentY;
+  }, { passive: true });
+
+  // Mostrar nav si el ratón se acerca al borde superior
+  document.addEventListener('mousemove', (e) => {
+    if (isDesktop && e.clientY <= 50) showNav();
   });
 
-  // Mostrar nav si el ratón está en el borde superior
-  document.addEventListener('mousemove', (e) => {
-    if (isDesktop) {
-      if (e.clientY <= 50) {
-        nav.style.top = '0';
-      } else {
-        nav.style.top = '-80px';
-      }
-    }
-  });
+  // Mostrar nav siempre que reciba el foco (navegación con teclado)
+  nav.addEventListener('focusin', showNav);
 
   // Detectar cambio de tamaño de pantalla
   window.addEventListener('resize', () => {

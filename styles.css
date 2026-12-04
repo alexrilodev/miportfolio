@@ -372,9 +372,10 @@ section > h2 {
 }
 
 .stack-item img {
+  /* Recuadro fijo para todos los logos: el tamaño no depende del largo del nombre */
+  width: 54px;
   height: 54px;
-  width: auto;
-  max-width: 70%;
+  object-fit: contain;
   filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.3));
 }
 

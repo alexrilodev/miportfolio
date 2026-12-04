@@ -91,6 +91,23 @@
   "form_error": "❌ I'm sorry, something went wrong. Please try again later.",
   "form_error_required": "⚠️ Please fill in all the fields.",
   "form_error_email": "⚠️ Please enter a valid email address.",
-  "form_submit_js": "Send"
+  "form_submit_js": "Send",
 
+  "alt_profile_photo": "Profile photo of Álex Ricart López, HR, technical consulting and digital transformation professional",
+  "alt_project_orientait": "Screenshot of Orienta IT, a web platform for the IT sector",
+  "alt_project_momitos": "Screenshot of Momitos Handmade, a web platform for handmade products",
+  "alt_project_ghostsignals": "Screenshot of the Ghost Signals app",
+  "alt_project_bvdget": "Screenshot of the BVDGET app",
+  "alt_project_todo": "Screenshot of the TO-DO APP built with Angular",
+  "alt_project_portfolio": "Screenshot of Álex Ricart López's custom portfolio",
+  "alt_project_rps": "Screenshot of the Rock, Paper, Scissors game",
+  "alt_cert_ia": "AI Development certificate",
+  "alt_cert_aiskills": "Microsoft AI Skills certificate",
+  "alt_cert_html": "HTML course certificate",
+  "alt_cert_css": "CSS course certificate",
+  "aria_nav_main": "Main navigation",
+  "aria_nav_toggle": "Show or hide menu",
+  "aria_carousel_prev": "Previous",
+  "aria_carousel_next": "Next",
+  "aria_modal_close": "Close"
 }

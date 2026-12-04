@@ -91,6 +91,23 @@
   "form_error": "❌ Lo siento, ocurrió un error. Por favor, inténtalo de nuevo más tarde.",
   "form_error_required": "⚠️ Por favor, rellena todos los campos.",
   "form_error_email": "⚠️ Por favor, introduce un correo electrónico válido.",
-  "form_submit_js": "Enviar"
+  "form_submit_js": "Enviar",
 
+  "alt_profile_photo": "Foto de perfil de Álex Ricart López, profesional de RRHH, consultoría técnica y transformación digital",
+  "alt_project_orientait": "Captura de Orienta IT, plataforma web para el sector IT",
+  "alt_project_momitos": "Captura de Momitos Handmade, plataforma web de productos artesanales",
+  "alt_project_ghostsignals": "Captura de la aplicación Ghost Signals",
+  "alt_project_bvdget": "Captura de la aplicación BVDGET",
+  "alt_project_todo": "Captura de la TO-DO APP desarrollada con Angular",
+  "alt_project_portfolio": "Captura del portfolio personalizado de Álex Ricart López",
+  "alt_project_rps": "Captura del juego Piedra, Papel, Tijeras",
+  "alt_cert_ia": "Certificación de Desarrollo con IA",
+  "alt_cert_aiskills": "Certificación AI Skills Microsoft",
+  "alt_cert_html": "Certificación de curso de HTML",
+  "alt_cert_css": "Certificación de curso de CSS",
+  "aria_nav_main": "Navegación principal",
+  "aria_nav_toggle": "Mostrar u ocultar menú",
+  "aria_carousel_prev": "Anterior",
+  "aria_carousel_next": "Siguiente",
+  "aria_modal_close": "Cerrar"
 }

@@ -40,6 +40,15 @@ const setLanguage = async (lang) => {
             }
         }
     });
+
+    // Atributos traducibles: texto alternativo de imágenes y etiquetas para lectores de pantalla
+    const attributeMap = { 'data-translate-alt': 'alt', 'data-translate-aria': 'aria-label' };
+    Object.entries(attributeMap).forEach(([dataAttr, targetAttr]) => {
+        document.querySelectorAll(`[${dataAttr}]`).forEach(element => {
+            const translation = translations[element.getAttribute(dataAttr)];
+            if (translation) element.setAttribute(targetAttr, translation);
+        });
+    });
 };
 
 // 3. Inicialización y Event Listeners

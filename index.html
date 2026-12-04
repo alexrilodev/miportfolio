@@ -461,11 +461,6 @@
                 <label data-translate="form_message" style="font-style: italic;" for="mensaje">Motivo del contacto</label>
                 <textarea id="mensaje" name="mensaje" rows="4" required aria-required="true"></textarea>
                 <br>
-                <!-- Campo trampa anti-spam (Formspree descarta envíos que lo rellenen) -->
-                <div class="form-honeypot" aria-hidden="true">
-                    <label for="gotcha">No rellenar</label>
-                    <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
-                </div>
                 <input data-translate="form_submit" type="submit" value="Enviar">
             
                 <div id="statusMessage" style="margin-top: 15px;" aria-live="polite"></div>

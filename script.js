@@ -187,8 +187,11 @@ const openModal = async (card) => {
   const translations = await getTranslations();
 
   const imgSrc = card.dataset.projectImg;
-  const imgAlt = card.dataset.projectImgAlt;
-  const title = card.dataset.projectTitle;
+  // Título y texto alternativo se toman de la tarjeta, que ya está traducida
+  const cardImg = card.querySelector('img');
+  const cardTitle = card.querySelector('h3');
+  const imgAlt = cardImg ? cardImg.alt : '';
+  const title = cardTitle ? cardTitle.textContent : card.dataset.projectTitle;
   const descKey = card.dataset.projectDesc;
   const linksData = JSON.parse(card.dataset.projectLinks || '[]');
 

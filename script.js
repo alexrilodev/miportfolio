@@ -225,8 +225,15 @@ const yearSpan = document.getElementById('current-year');
 if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
 
-// ==== FORMULARIO DE CONTACTO (FETCH API) ====
-const FORMSPREE_URL = "https://formspree.io/f/mdkwrlyw";
+// ==== FORMULARIO DE CONTACTO (GOOGLE APPS SCRIPT) ====
+// URL de la aplicación web publicada desde apps-script/Code.gs (termina en /exec)
+const CONTACT_ENDPOINT = "PENDIENTE_URL_APPS_SCRIPT";
+
+// Errores que devuelve el script y su mensaje traducido
+const SERVER_ERROR_KEYS = {
+  missing_fields: 'form_error_required',
+  invalid_email: 'form_error_email',
+};
 const form = document.getElementById('formContacto');
 const statusMessage = document.getElementById('statusMessage');
 
@@ -294,17 +301,25 @@ if (form) {
     showStatus('', 'success');
 
     try {
-      const response = await fetch(FORMSPREE_URL, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
+      // Petición "simple" (sin cabeceras propias) para que el navegador no exija preflight CORS
+      const body = new URLSearchParams({
+        nombre: form.nombre.value.trim(),
+        email: form.email.value.trim(),
+        mensaje: form.mensaje.value.trim(),
+        idioma: document.documentElement.lang || 'es',
       });
+      const response = await fetch(CONTACT_ENDPOINT, { method: 'POST', body });
+      const result = await response.json().catch(() => ({ ok: false }));
 
-      if (!response.ok) throw new Error('Error en el envío');
+      if (!response.ok || !result.ok) {
+        const error = new Error(result.error || 'send_failed');
+        error.key = SERVER_ERROR_KEYS[result.error];
+        throw error;
+      }
       showStatus(translations["form_success"], 'success');
       form.reset();
     } catch (error) {
-      showStatus(translations["form_error"], 'error');
+      showStatus(translations[error.key || "form_error"], 'error');
     } finally {
       if (submitButton) {
         submitButton.value = translations["form_submit_js"] || translations["form_submit"];

@@ -81,7 +81,7 @@ if (navToggle && navMenu) {
 
   // Al pasar a escritorio, el menú desplegable deja de tener sentido
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 960) closeMenu();
+    if (window.innerWidth > 1120) closeMenu();
   });
 }
 

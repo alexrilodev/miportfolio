@@ -304,6 +304,7 @@ ul, ol {
 
 .nav-links a {
   position: relative;
+  white-space: nowrap;
   font-size: 14px;
   font-weight: 500;
   color: var(--muted);
@@ -1133,7 +1134,7 @@ ul, ol {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .nav-toggle {
     display: inline-flex;
   }

@@ -227,7 +227,7 @@ if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
 // ==== FORMULARIO DE CONTACTO (GOOGLE APPS SCRIPT) ====
 // URL de la aplicación web publicada desde apps-script/Code.gs (termina en /exec)
-const CONTACT_ENDPOINT = "PENDIENTE_URL_APPS_SCRIPT";
+const CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzIHpqAbemeuFu4NtB9ObQjnqulx7aqL7KVEJROk3Awk-h0QqkihGr3DHi9FOCN6lwUKQ/exec";
 
 // Errores que devuelve el script y su mensaje traducido
 const SERVER_ERROR_KEYS = {
